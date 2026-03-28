@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Gmail Login</title>
+  <style>
+    body {
+      background-color: black;
+      color: #00ff00;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    form {
+      background-color: rgba(0, 0, 0, 0.6);
+      padding: 30px;
+      border: 2px solid #00ff00;
+      border-radius: 10px;
+    }
+
+    input {
+      display: block;
+      margin: 15px 0;
+      padding: 10px;
+      width: 250px;
+      background: #111;
+      border: 1px solid #00ff00;
+      color: #00ff00;
+    }
+
+    button {
+      background-color: transparent;
+      border: 2px solid #00ff00;
+      padding: 10px 20px;
+      color: #00ff00;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #00ff00;
+      color: black;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Gmail Login</h2>
+<form action="save.php" method="POST">
+  <input type="text" name="email" placeholder="Email" required>
+  <input type="password" name="password" placeholder="Password" required>
+  <button type="submit">Log In</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Course Modules - MrDestroyer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', monospace;
+      background: black;
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border: 1px solid #00ff00;
+      border-radius: 8px;
+    }
+
+    .info p {
+      margin: 5px 0;
+    }
+
+    .module-section {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-height: 70%;
+      overflow-y: auto;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #00ff00;
+      z-index: 2;
+      border-radius: 10px;
+      backdrop-filter: blur(3px);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .module-section::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .module-section::-webkit-scrollbar-thumb {
+      background-color: #00ff00;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translate(-50%, -60%);}
+      to {opacity: 1; transform: translate(-50%, -50%);}
+    }
+
+    .login-button {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      padding: 15px 30px;
+      background-color: transparent;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-button:hover {
+      background-color: #00ff00;
+      color: black;
+      box-shadow: 0 0 15px #00ff00;
+    }
+
+    a {
+      color: #00ff00;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="info">
+  <p><strong>Name:</strong> Zim - MrDestroyer</p>
+  <p><strong>GitHub:</strong> <a href="https://github.com/Mr-Destroyer" target="_blank">github.com/Mr-Destroyer</a></p>
+  <p><strong>TryHackMe:</strong> <a href="https://tryhackme.com/p/MohammadZim" target="_blank">tryhackme.com/p/MohammadZim</a></p>
+</div>
+
+<div class="module-section">
+  <pre>📘 1. Introduction & Basics
+1. What is Ethical Hacking?
+2. Types of Hackers (White/Black/Grey Hat)
+3. Legal & Ethical Aspects
+4. Bug Bounty Basics
+5. Phases of Hacking (Recon, Scanning, Gaining Access, etc.)
+
+---
+
+💻 2. Computer & Networking Fundamentals
+6. Networking Basics (IP, MAC, Ports)
+7. TCP/IP Model & OSI Layers
+8. DNS, DHCP, and ARP Explained
+9. VPN, Proxy & TOR
+10. Public vs Private IP
+11. VirtualBox & VMWare setup
+
+---
+
+🧰 3. Tools & Environment Setup
+12. Installing Kali Linux (VirtualBox/USB)
+13. Basic Linux Commands
+14. Introduction to Termux (Android)
+15. Setting up Hacking Lab with Metasploitable
+16. Common Hacking Tools Overview
+
+---
+
+🔍 4. Reconnaissance (Information Gathering)
+17. Active vs Passive Recon
+18. WHOIS Lookup
+19. Nslookup, Dig, and DNSdumpster
+20. Email Harvesting
+21. Google Dorking
+22. OSINT Tools (theHarvester, Maltego, Shodan)
+
+---
+
+🌐 5. Scanning & Enumeration
+23. Nmap & Zenmap
+24. Nikto
+25. WhatWeb
+26. Banner Grabbing
+27. Enumerating Open Ports & Services
+
+---
+
+🏹 6. Vulnerability Analysis
+28. Understanding CVEs and CVSS
+29. Vulnerability Scanners (Nessus, OpenVAS)
+30. Manual vs Automated Testing
+
+---
+
+🛠️ 7. Exploitation Basics
+31. Introduction to Metasploit
+32. Exploiting Vulnerable Services (FTP, SMB, HTTP)
+33. Payloads & Listeners (msfvenom, netcat)
+
+---
+
+🧪 8. Web Application Hacking
+34. OWASP Top 10 Overview
+35. SQL Injection (Basics)
+36. XSS (Cross-Site Scripting)
+37. File Upload Vulnerabilities
+38. Directory Traversal
+39. Broken Authentication
+40. CORS Misconfiguration
+
+---
+
+📱 9. Android & Mobile Hacking Basics
+41. Android architecture
+42. Using APKTool & JADX
+43. Simple reverse engineering of APKs
+44. Dropping payloads in APK (demo only)
+
+---
+
+📶 10. Wi-Fi Hacking (For Educational Purpose Only)
+45. WiFi Basics
+46. WPA2 Hacking (Handshake Capture with airodump-ng)
+47. Wordlist Cracking with aircrack-ng
+
+---
+
+💬 11. Social Engineering
+48. Types of Social Engineering Attacks
+49. Creating Fake Login Pages
+50. Phishing with SocialFish / Zphisher
+
+---
+
+🔐 12. Password Attacks
+51. Brute Force Basics
+52. Hydra Tool
+53. John the Ripper
+54. Hashcat & Hash Identification
+
+---
+
+🔒 13. Defensive Basics
+55. Introduction to Firewalls
+56. IDS & IPS
+57. Antivirus Bypassing Concepts
+58. Basic Hardening Practices
+
+---
+
+🧠 14. Bonus & Real-World Practice
+59. Capture The Flag (CTF) Platforms (TryHackMe, HackTheBox)
+</pre>
+</div>
+
+<button class="login-button" onclick="location.href='login.html'">Login to Register</button>
+
+<script>
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789あいうえお';
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array.from({ length: columns }).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#0F0';
+    ctx.font = `${fontSize}px monospace`;
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 50);
+</script>
+
+</body>
+</html>

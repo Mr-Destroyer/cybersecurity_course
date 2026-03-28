@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Phone Modules - MrDestroyer</title>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', monospace;
+      background: black;
+      color: #00ff00;
+      overflow: hidden;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 0;
+    }
+
+    .info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border: 1px solid #00ff00;
+      border-radius: 8px;
+    }
+
+    .info p {
+      margin: 5px 0;
+    }
+
+    .module-section {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90%;
+      max-height: 70%;
+      overflow-y: auto;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.7);
+      border: 1px solid #00ff00;
+      z-index: 2;
+      border-radius: 10px;
+      backdrop-filter: blur(3px);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    .module-section::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .module-section::-webkit-scrollbar-thumb {
+      background-color: #00ff00;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translate(-50%, -60%);}
+      to {opacity: 1; transform: translate(-50%, -50%);}
+    }
+
+    .login-button {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      padding: 15px 30px;
+      background-color: transparent;
+      color: #00ff00;
+      border: 2px solid #00ff00;
+      border-radius: 8px;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    .login-button:hover {
+      background-color: #00ff00;
+      color: black;
+      box-shadow: 0 0 15px #00ff00;
+    }
+
+    a {
+      color: #00ff00;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="matrixCanvas"></canvas>
+
+<div class="info">
+  <p><strong>Name:</strong> Zim - MrDestroyer</p>
+  <p><strong>GitHub:</strong> <a href="https://github.com/Mr-Destroyer" target="_blank">github.com/Mr-Destroyer</a></p>
+  <p><strong>TryHackMe:</strong> <a href="https://tryhackme.com/p/MohammadZim" target="_blank">tryhackme.com/p/MohammadZim</a></p>
+</div>
+
+<div class="module-section">
+  <pre>🔐 BEGINNER LEVEL (Android-Supported)
+
+1. Introduction to Ethical Hacking on Android
+2. Installing and Mastering Termux
+3. Basic Linux Commands in Termux
+4. File & Folder Permissions on Android (chmod, chown)
+5. Updating and Upgrading Termux
+6. Package Management with apt, pkg, and pip
+7. Installing Git, Python, PHP on Termux
+8. Using Nano/Vim on Termux
+9. Android Device Info Gathering (Dumpsys, ADB tools)
+10. How Android Security Works
+11. Android OS File System & Directories
+12. Creating Fake Login Pages (Phishing with SocialFish, Zphisher)
+13. Basic Bash Scripting for Hacking
+14. Android Network Scanning with nmap
+15. Using whois, dig, nslookup in Termux
+16. Subdomain Enumeration on Android
+17. Basic Recon with Tools like reconspider
+18. Installing Metasploit on Termux (Working Setup)
+19. Reverse Shell Basics with Android Payloads
+20. Hosting a Payload with Localhost or Ngrok
+21. Webpage Cloning on Android
+22. Using hping3, nping, or slowloris (DDoS Simulations)
+23. Custom Shell Scripts for Termux
+24. Custom Keylogger for Android (Python-Based)
+25. Android App Permissions Analysis
+
+---
+
+💣 INTERMEDIATE LEVEL (Fully or Partially Supported on Android)
+
+26. Exploiting Android using msfvenom Payloads
+27. Mobile App Web API Testing (Using httpx, curl, burpsuite mobile)
+28. Local File Inclusion (LFI) & Remote File Inclusion (RFI) via Termux
+29. SQL Injection using sqlmap (Yes, works on Termux!)
+30. Using Hydra in Termux (Brute Force attacks)
+31. Bruteforce Gmail or Social Media Login Forms
+32. Installing tool-x, weeman, and other hacking toolkits
+33. Using instahack, fbbrute, and similar (educational only)
+34. Email Spoofing with Termux
+35. MAC Address Spoofing on Android (Root Required)
+36. Capturing Network Traffic with tcpdump (Rooted Android)
+37. Using Mobile Burp Suite over WiFi
+38. Android Sniffing Techniques (Public WiFi)
+39. Phishing over SMS or WhatsApp (Social Engineering)
+40. Android Clipboard Hijacking (Python)
+41. Building Android RATs (for educational use only)
+42. Website Defacement (Using Termux Tools like deface, hammer, xerxes)
+43. Android-Based Google Dorking
+44. Creating a Custom Android Phishing Page
+45. Using netcat for Port Scanning and Reverse Shell
+46. Dumping Browser Data (Firefox, Chrome Android if rooted)
+47. Performing MITM Attacks via Android (Using Bettercap Lite or Manual Scripts)
+48. Using Ngrok, LocalXpose and Cloudflared on Termux
+49. Using capstone, rizin, or radare2 for Reverse Engineering (Mobile APKs)
+50. Simple Android App Decompiling with apktool and jadx via Termux
+</pre>
+</div>
+
+<button class="login-button" onclick="location.href='login.html'">Login to Register</button>
+
+<script>
+  const canvas = document.getElementById('matrixCanvas');
+  const ctx = canvas.getContext('2d');
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789あいうえお';
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array.from({ length: columns }).fill(1);
+
+  function drawMatrix() {
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = '#0F0';
+    ctx.font = `${fontSize}px monospace`;
+
+    for (let i = 0; i < drops.length; i++) {
+      const text = letters.charAt(Math.floor(Math.random() * letters.length));
+      ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+
+      if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+        drops[i] = 0;
+      }
+      drops[i]++;
+    }
+  }
+
+  setInterval(drawMatrix, 50);
+</script>
+
+</body>
+</html>
